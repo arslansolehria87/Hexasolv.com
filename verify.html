@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Verification | Hexasolv (Private) Limited</title>
+  <meta name="description" content="Official online certificate and internship verification portal for Hexasolv (Private) Limited." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #03010a;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --accent-1: #5813bc;
+      --accent-2: #ac22cb;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, rgba(88, 19, 188, 0.22), transparent 55%), var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .verify-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .brand-top img { height: 32px; }
+    .brand-top span {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+    .brand-top small {
+      display: block;
+      font-size: 10px;
+      color: #c084fc;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .search-box input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .search-box input:focus { border-color: var(--accent-2); }
+    .search-box button {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .result-box {
+      border-radius: 12px;
+      padding: 20px;
+      display: none;
+    }
+    .result-valid {
+      display: block;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .result-invalid {
+      display: block;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      text-align: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13.5px;
+      gap: 12px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-secondary); }
+    .detail-value { font-weight: 600; color: #ffffff; text-align: right; }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #c084fc;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back-link:hover { color: #ffffff; text-decoration: underline; }
+    .contact-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .contact-footer a {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="verify-card">
+    <div class="brand-top">
+      <img src="images/logo-mark.png" alt="Hexasolv" onerror="this.style.display='none'" />
+      <div>
+        <span>HEXASOLV (PRIVATE) LIMITED</span>
+        <small>SECP Registered · Official Credential Verification</small>
+      </div>
+    </div>
+
+    <h1>Verify Internship &amp; Credential</h1>
+    <p class="subtitle">Enter the Certificate ID or scan the QR code printed on the certificate to verify authenticity.</p>
+
+    <div class="search-box">
+      <input type="text" id="certInput" placeholder="e.g. HEX-CERT-2026-001" />
+      <button onclick="verifyCertificate()">Verify</button>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <div class="contact-footer">
+      <div><strong>Official Website:</strong> <a href="https://hexasolv.com" target="_blank" rel="noopener">https://hexasolv.com</a></div>
+      <div><strong>Verification &amp; HR Contact:</strong> <a href="tel:+923044066787">0304-4066787</a> &nbsp;|&nbsp; <a href="tel:+923016087871">0301-6087871</a></div>
+      <a href="https://hexasolv.com" class="back-link">← Visit Official Website (hexasolv.com)</a>
+    </div>
+  </div>
+
+  <script>
+    // Official Verified Certificate Registry
+    // Add every new intern's Certificate ID here and push to deploy live
+    const CERTIFICATES = {
+      "HEX-CERT-2026-001": {
+        name: "Talal Ahmed",
+        role: ".NET Software Developer Intern",
+        duration: "Three (03) Months",
+        period: "1st September 2026 – 30th November 2026",
+        issueDate: "2nd December 2026",
+        authorizedBy: "Muhammad Arslan (Founder & CEO)",
+        status: "Verified & Authentic"
+      }
+    };
+
+    function verifyCertificate(idOverride) {
+      const inputEl = document.getElementById("certInput");
+      const rawId = (idOverride || inputEl.value || "").trim().toUpperCase();
+      if (!rawId) return;
+      inputEl.value = rawId;
+
+      const box = document.getElementById("resultBox");
+      const record = CERTIFICATES[rawId];
+
+      if (record) {
+        box.className = "result-box result-valid";
+        box.innerHTML = `
+          <div class="status-pill">✓ VERIFIED CREDENTIAL</div>
+          <div class="detail-row"><span class="detail-label">Certificate ID</span><span class="detail-value">${rawId}</span></div>
+          <div class="detail-row"><span class="detail-label">Recipient Name</span><span class="detail-value">${record.name}</span></div>
+          <div class="detail-row"><span class="detail-label">Program / Role</span><span class="detail-value">${record.role}</span></div>
+          <div class="detail-row"><span class="detail-label">Duration</span><span class="detail-value">${record.duration}</span></div>
+          <div class="detail-row"><span class="detail-label">Tenure Period</span><span class="detail-value">${record.period}</span></div>
+          <div class="detail-row"><span class="detail-label">Date of Issue</span><span class="detail-value">${record.issueDate}</span></div>
+          <div class="detail-row"><span class="detail-label">Issued By</span><span class="detail-value">Hexasolv (Private) Limited</span></div>
+          <div class="detail-row"><span class="detail-label">Authorized Signatory</span><span class="detail-value">${record.authorizedBy}</span></div>
+        `;
+      } else {
+        box.className = "result-box result-invalid";
+        box.innerHTML = `
+          <div style="color:#f87171; font-weight:700; font-size:15px; margin-bottom:6px;">✕ Certificate Not Found</div>
+          <div style="color:#cbd5e1; font-size:13px;">No record found for ID <strong>${rawId}</strong>. Please check the Certificate ID or contact <a href="mailto:info@hexasolv.com" style="color:#c084fc;">info@hexasolv.com</a>.</div>
+        `;
+      }
+    }
+
+    // Auto-verify if ?id= is present in URL (from QR scan)
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      if (id) {
+        verifyCertificate(id);
+      }
+    });
+  </script>
+
+</body>
+</html>
